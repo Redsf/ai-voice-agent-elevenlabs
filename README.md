@@ -10,6 +10,8 @@ A voice-based ordering/FAQ assistant for a restaurant, pairing an ElevenLabs con
 
 Built for restaurants (or similar small businesses) that want a phone- or website-based voice assistant answering menu, hours, and general questions from their own documents, without hand-writing a rules-based IVR script.
 
+![The workflow in n8n: a document-loading branch that pulls files from Google Drive into a Qdrant vector store, and a webhook that ElevenLabs calls mid-conversation, where an AI agent with memory answers from the knowledge base and responds to ElevenLabs](docs/images/canvas.png)
+
 ## Production results
 
 From the production deployment of this architecture (homeware retailer, inbound support line):
