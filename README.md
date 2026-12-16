@@ -105,43 +105,12 @@ fallback response is the first thing to do before putting this on a live line.
 <!-- ARCHITECTURE:START -->
 ## Architecture
 
-```mermaid
-flowchart TD
-    N0["AI Agent<br/><small>agent</small>"]
-    N1["Vector Store Tool<br/><small>toolVectorStore</small>"]
-    N2["Qdrant Vector Store<br/><small>vectorStoreQdrant</small>"]
-    N3["Embeddings OpenAI<br/><small>embeddingsOpenAi</small>"]
-    N4["When clicking ‘Test workflow’<br/><small>manualTrigger</small>"]
-    N5["Create collection<br/><small>httpRequest</small>"]
-    N6["Refresh collection<br/><small>httpRequest</small>"]
-    N7["Get folder<br/><small>googleDrive</small>"]
-    N8["Download Files<br/><small>googleDrive</small>"]
-    N9["Default Data Loader<br/><small>documentDefaultDataLoader</small>"]
-    N10["Token Splitter<br/><small>textSplitterTokenSplitter</small>"]
-    N11["Qdrant Vector Store1<br/><small>vectorStoreQdrant</small>"]
-    N12["Embeddings OpenAI1<br/><small>embeddingsOpenAi</small>"]
-    N13["Respond to ElevenLabs<br/><small>respondToWebhook</small>"]
-    N14["OpenAI<br/><small>lmChatOpenAi</small>"]
-    N15["Listen<br/><small>webhook</small>"]
-    N16["Window Buffer Memory<br/><small>memoryBufferWindow</small>"]
-    N17["OpenAI Chat Model<br/><small>lmChatOpenAi</small>"]
-    N15 --> N0
-    N14 -.languageModel.-> N0
-    N0 --> N13
-    N7 --> N8
-    N8 --> N11
-    N10 -.textSplitter.-> N9
-    N3 -.embedding.-> N2
-    N17 -.languageModel.-> N1
-    N1 -.tool.-> N0
-    N12 -.embedding.-> N11
-    N6 --> N7
-    N9 -.document.-> N11
-    N2 -.vectorStore.-> N1
-    N16 -.memory.-> N0
-    N4 --> N5
-    N4 --> N6
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.svg">
+  <img alt="Architecture diagram" src="architecture.svg">
+</picture>
+
+> Pill = trigger, diamond or hexagon = decision. AI models, memory and tools are listed inside the step that uses them. Dashed lines go back round a loop.
 <!-- ARCHITECTURE:END -->
 
 ---
