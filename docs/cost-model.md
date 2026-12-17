@@ -51,7 +51,7 @@ effective_cost = total_monthly_cost / (calls × (1 − escalation_rate))
 ```
 
 An escalated call costs you twice: the agent's minutes *and* the human's time.
-At the 75% automation rate this build achieved, 250 of every 1,000 calls still
+For example, at a 75% automation rate, 250 of every 1,000 calls still
 reach a person, and those 250 carry both costs.
 
 ```

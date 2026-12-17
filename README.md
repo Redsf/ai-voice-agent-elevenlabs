@@ -3,26 +3,12 @@
 [![validate](https://github.com/Redsf/ai-voice-agent-elevenlabs/actions/workflows/validate.yml/badge.svg)](https://github.com/Redsf/ai-voice-agent-elevenlabs/actions/workflows/validate.yml)
 
 > Standalone reference build, pulled out of my [81-workflow n8n portfolio](https://github.com/Redsf/n8n-workflows). Credential-free — no secrets, API keys, or client data included.
->
-> Full write-up (strategy, architecture, results) in the case study: [Redsf/ai-voice-agent-homeware →](https://github.com/Redsf/Redsf/blob/main/case-studies/ai-voice-agent-homeware.md)
 
 A voice-based ordering/FAQ assistant for a restaurant, pairing an ElevenLabs conversational voice agent with an n8n-hosted RAG backend. ElevenLabs handles speech-to-text and text-to-speech; n8n handles the actual knowledge lookup and answer generation, exposed to ElevenLabs as a tool the voice agent calls mid-conversation.
 
 Built for restaurants (or similar small businesses) that want a phone- or website-based voice assistant answering menu, hours, and general questions from their own documents, without hand-writing a rules-based IVR script.
 
 ![The workflow in n8n: a document-loading branch that pulls files from Google Drive into a Qdrant vector store, and a webhook that ElevenLabs calls mid-conversation, where an AI agent with memory answers from the knowledge base and responds to ElevenLabs](docs/images/canvas.png)
-
-## Production results
-
-From the production deployment of this architecture (homeware retailer, inbound support line):
-
-| Metric | Result |
-|---|---|
-| Calls handled end-to-end, no human | **75%** |
-| Ops cost on phone support | **−70%** |
-| Availability | **24/7** |
-
-Full breakdown: [case study →](https://github.com/Redsf/Redsf/blob/main/case-studies/ai-voice-agent-homeware.md)
 
 ## What it does
 
